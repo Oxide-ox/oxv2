@@ -144,7 +144,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     end: Alignment.bottomCenter,
                   ).createShader(bounds),
                   child: const Text(
-                    'THIS IS NCB',
+                    'THIS IS OX',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white,
@@ -181,7 +181,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 
                 // Teks "powered by @ampulbyatim"
                 const Text(
-                  'powered by @ampulbyatim',
+                  'powered by @SARXXGANTENG',
                   style: TextStyle(
                     color: Color(0xFF00E5FF), // Cyan
                     fontSize: 12,

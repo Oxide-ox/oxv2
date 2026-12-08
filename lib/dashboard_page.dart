@@ -40,10 +40,14 @@ Color _roleColor(String role) {
   switch (role.toLowerCase()) {
     case 'developer':
       return Neo.purple;
-    case 'all_akses':
+    case 'team':
       return Neo.blue;
+      case 'staff':
+      return Neo.blue,
     case 'owner':
       return Neo.orange;
+      case 'admin':
+      return Neo.cyan;
     case 'reseller':
       return Neo.cyan;
     case 'vip':
@@ -799,14 +803,14 @@ class _DashboardPageState extends State<DashboardPage>
                       children: [
                         Text('Info Channel', style: TextStyle(color: Neo.black, fontSize: 14, fontWeight: FontWeight.w800)),
                         SizedBox(height: 2),
-                        Text('Gabung DarkFlame Invinity Info Channel', style: TextStyle(color: Neo.textMuted, fontSize: 11)),
+                        Text('Gabung Oxide-ox Invinity Info Channel', style: TextStyle(color: Neo.textMuted, fontSize: 11)),
                       ],
                     ),
                   ),
                   const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Neo.textMuted),
                 ],
               ),
-              onTap: () => _openUrl('https://t.me/DarkFlameproject'),
+              onTap: () => _openUrl('https://t.me/informationoxide'),
             ),
           ),
           const SizedBox(height: 10),

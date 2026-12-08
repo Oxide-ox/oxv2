@@ -369,7 +369,7 @@ class _LoginPageState extends State<LoginPage>
                             ),
                             // Teks DARKFLAME
                             const Text(
-                              "DARKFLAME",
+                              "OXIDE-OX",
                               style: TextStyle(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w900,
@@ -585,7 +585,7 @@ class _LoginPageState extends State<LoginPage>
 
                       // ─── 6. FOOTER ───
                       const Text(
-                        "© 2026 DARKFLAME",
+                        "© 2026 Oxide-ox",
                         style: TextStyle(
                           color: Neo.textMuted,
                           fontSize: 11,

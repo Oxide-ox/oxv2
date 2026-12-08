@@ -25,21 +25,21 @@ const _contacts = [
     handle: 'Telegram Developer',
     icon: FontAwesomeIcons.telegram,
     color: Color(0xFF39A7E0),
-    url: 'https://t.me/DarkFlameproject',
+    url: 'https://t.me/Virzofc',
   ),
   _Contact(
-    label: 'WhatsApp',
-    handle: 'Whatsapp Developer',
-    icon: FontAwesomeIcons.whatsapp,
+    label: 'Telegram',
+    handle: 'Telegram Founder',
+    icon: FontAwesomeIcons.telegram,
     color: Color(0xFF25D366),
-    url: 'https://wa.me/6282243506599',
+    url: 'https://t.me/SARXXGANTENG',
   ),
   _Contact(
-    label: 'TikTok',
-    handle: 'Tiktok Developer',
-    icon: FontAwesomeIcons.tiktok,
+    label: 'Telegram',
+    handle: 'Chanel Information Oxide',
+    icon: FontAwesomeIcons.telegram,
     color: Color(0xFFEE1D52),
-    url: 'tiktok.com/zsnthan',
+    url: 'https://t.me/informationoxide',
   ),
 ];
 
@@ -123,7 +123,7 @@ class _ContactPageState extends State<ContactPage> {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Halo pengguna apk DarkFlame ada kendala\nsilahkan hubungi akun kami di bawah ini.',
+              'Halo pengguna apk Oxide-ox ada kendala\nsilahkan hubungi akun kami di bawah ini.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Neo.textMuted,

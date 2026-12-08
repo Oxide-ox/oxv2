@@ -18,9 +18,11 @@ import 'bug_simple.dart';
 
 Color _roleColor(String role) {
   switch (role.toLowerCase()) {
-    case 'developer':  return Neo.purple;
-    case 'all_akses': return Neo.blue;
+    case 'developer': return Neo.purple;
+    case 'team':      return Neo.blue;
+    case 'staff':     return Neo.blue;
     case 'owner':     return Neo.orange;
+    case 'admin':     return Neo.cyan;
     case 'vip':       return Neo.pink;
     case 'reseller':  return Neo.cyan;
     case 'member':    return Neo.textMuted;
@@ -76,7 +78,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   bool get canAccessGlobalSender {
     final r = widget.role.toLowerCase();
-    return r == 'developer' || r == 'all_akses' || r == 'owner' || r == 'vip';
+    return r == 'developer' || r == 'team' || r == 'owner' || r == 'staff' || r == 'admin' || r == 'reseller' || r == 'vip';
   }
 
   @override

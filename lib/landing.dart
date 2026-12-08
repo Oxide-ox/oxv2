@@ -66,7 +66,7 @@ class _LandingPageState extends State<LandingPage>
                     // ── HEADER DARKFLAME (TANPA KOTAK) ──
                     Center(
                       child: Text(
-                        "DARKFLAME",
+                        "OXIDE-OX",
                         style: TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.w900,
@@ -89,15 +89,15 @@ class _LandingPageState extends State<LandingPage>
                         children: [
                           Row(
                             children: [
-                              NeoChip(label: "v2.0", color: Neo.lime, icon: Icons.bolt_rounded),
+                              NeoChip(label: "v6.0", color: Neo.lime, icon: Icons.bolt_rounded),
                               const SizedBox(width: 8),
                               NeoChip(label: "Saweria UI", color: Neo.pink, icon: Icons.palette_rounded),
                             ],
                           ),
                           const SizedBox(height: 16),
-                          Text("Selamat Datang,\nSobat DarkFlame!", style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, height: 1.1, color: Neo.black)),
+                          Text("Selamat Datang,\nSobat Oxide!", style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900, height: 1.1, color: Neo.black)),
                           const SizedBox(height: 12),
-                          Text("Aplikasi dengan desain brutalist yang elegan dan fitur terlengkap. Dibangun langsung oleh tim DarkFlame.", style: TextStyle(fontSize: 13, color: Neo.textMuted, fontWeight: FontWeight.w500)),
+                          Text("Aplikasi dengan desain brutalist yang elegan dan fitur terlengkap. Dibangun langsung oleh tim Oxide.", style: TextStyle(fontSize: 13, color: Neo.textMuted, fontWeight: FontWeight.w500)),
                         ],
                       ),
                     ),
@@ -135,11 +135,11 @@ class _LandingPageState extends State<LandingPage>
                           const SizedBox(height: 22),
                           Text('PROJECT BY', style: TextStyle(color: Neo.white.withOpacity(0.7), fontSize: 11, fontWeight: FontWeight.w800, letterSpacing: 2)),
                           const SizedBox(height: 6),
-                          Text('dhanz', style: TextStyle(color: Neo.white, fontSize: 32, fontWeight: FontWeight.w900, letterSpacing: 1.5)),
+                          Text('Ngepriz', style: TextStyle(color: Neo.white, fontSize: 32, fontWeight: FontWeight.w900, letterSpacing: 1.5)),
                           const SizedBox(height: 12),
                           Divider(color: Neo.white.withOpacity(0.5)),
                           const SizedBox(height: 10),
-                          Text('DEV @dhanzofficial', style: TextStyle(color: Neo.white, fontSize: 16, fontWeight: FontWeight.w800)),
+                          Text('DEV @Virzofc', style: TextStyle(color: Neo.white, fontSize: 16, fontWeight: FontWeight.w800)),
                           const SizedBox(height: 8),
                           Text('Terima kasih sudah menggunakan project ini. Geser lagi untuk melihat ringkasan fitur.', style: TextStyle(color: Neo.white, fontSize: 12, height: 1.5)),
                         ],
@@ -182,7 +182,7 @@ class _LandingPageState extends State<LandingPage>
 
                     // ── CTA LOGIN ──
                     NeoButton(
-                      label: "Login ke DarkFlame",
+                      label: "Login ke Oxide-ox",
                       icon: Icons.rocket_launch_rounded,
                       color: Neo.yellow,
                       height: 60,
@@ -198,7 +198,7 @@ class _LandingPageState extends State<LandingPage>
                       color: Neo.white,
                       height: 56,
                       shadowOffset: 5,
-                      onPressed: () => _openUrl("https://t.me/DarkFlameproject"),
+                      onPressed: () => _openUrl("https://t.me/Virzofc"),
                     ),
                     const SizedBox(height: 24),
 
@@ -212,9 +212,9 @@ class _LandingPageState extends State<LandingPage>
                           const SizedBox(height: 14),
                           Row(
                             children: [
-                              Expanded(child: _SocialTile(icon: Icons.telegram_rounded, label: "Telegram", color: Neo.cyan, onTap: () => _openUrl("https://t.me/DarkFlameproject"))),
+                              Expanded(child: _SocialTile(icon: Icons.telegram_rounded, label: "Telegram", color: Neo.cyan, onTap: () => _openUrl("https://t.me/informationoxide"))),
                               const SizedBox(width: 10),
-                              Expanded(child: _SocialTile(icon: Icons.music_note_rounded, label: "TikTok", color: Neo.pink, onTap: () => _openUrl("https://tiktok.com/@zsnthan"))),
+                              Expanded(child: _SocialTile(icon: Icons.music_note_rounded, label: "TikTok", color: Neo.pink, onTap: () => _openUrl("https://tiktok.com"))),
                             ],
                           ),
                         ],
@@ -224,7 +224,7 @@ class _LandingPageState extends State<LandingPage>
 
                     Center(
                       child: Text(
-                        "© 2026 DARKFLAME • ALL RIGHTS RESERVED",
+                        "© 2026 Oxide-ox • ALL RIGHTS RESERVED",
                         style: TextStyle(color: Neo.textMuted, fontSize: 10.5, fontWeight: FontWeight.w700, letterSpacing: 0.8),
                       ),
                     ),
