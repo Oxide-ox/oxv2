@@ -1,4 +1,5 @@
 import 'api.dart';
+final baseUrl = Api.api;
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -37,7 +38,7 @@ class _BugSenderPageState extends State<BugSenderPage> {
     setState(() { isLoading = true; errorMessage = null; });
     try {
       final res = await http.get(
-        Uri.parse("http://lann-china.pteroq.biz.id:2996/mySender?key=${widget.sessionKey}"),
+        Uri.parse("$baseUrl/mySender?key=${widget.sessionKey}"),
         headers: {'Content-Type': 'application/json'},
       );
       if (res.statusCode == 200) {
@@ -61,7 +62,7 @@ class _BugSenderPageState extends State<BugSenderPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          "http://lann-china.pteroq.biz.id:2996/getPairing?key=${widget.sessionKey}&number=$number"));
+          "$baseUrl/getPairing?key=${widget.sessionKey}&number=$number"));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
         if (data["valid"] == true) {
@@ -84,7 +85,7 @@ class _BugSenderPageState extends State<BugSenderPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.delete(Uri.parse(
-          "http://lann-china.pteroq.biz.id:2996/deleteSender?key=${widget.sessionKey}&id=$senderId"));
+          "$baseUrl/deleteSender?key=${widget.sessionKey}&id=$senderId"));
       if (res.statusCode == 200) {
         final data = jsonDecode(res.body);
         if (data["valid"] == true) {

@@ -7,6 +7,7 @@ import 'seller_page.dart';
 import 'admin_page.dart';
 import 'owner_page.dart';
 import 'landing.dart';
+import 'api.dart';
 import 'fingerprint_gate_page.dart'; 
 import 'app_status_gate.dart';
 // 👇 IMPORT CONTROLLER TEMA
@@ -793,6 +794,9 @@ class _NotFoundPageState extends State<_NotFoundPage>
 // ─────────────────────────────────────────────
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+    Api.loadGh().catchError((e) {
+    debugPrint("⚠️ Gagal load API config: $e");
+  });
   
   // Load tema yang udah disimpen
   await ThemeController.loadSaved(); 

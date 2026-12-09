@@ -8,6 +8,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api.dart';
+final baseUrl = Api.api;
 import 'theme/neo.dart';
 
 // ✅ IMPORT FILE LAYOUT BUG YANG UDAH DIPISAH
@@ -268,7 +269,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     setState(() => _isLoadingSenders = true);
     try {
       final res = await http.get(Uri.parse(
-        '$appBaseUrl/getActiveSenders?key=${widget.sessionKey}',
+        '$baseUrl/getActiveSenders?key=${widget.sessionKey}',
       )).timeout(const Duration(seconds: 10));
 
       final data = jsonDecode(res.body);
@@ -319,7 +320,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     try {
       final encodedTarget = Uri.encodeComponent(rawInput);
       final url = Uri.parse(
-        '$appBaseUrl/sendBug'
+        '$baseUrl/sendBug'
         '?key=$key'
         '&target=$encodedTarget'
         '&bug=$selectedBugId'

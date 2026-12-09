@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'api.dart';
+final baseUrl = Api.api;
 import 'theme/neo.dart';
 
 class RiwayatPage extends StatefulWidget {
@@ -30,11 +31,10 @@ class _RiwayatPageState extends State<RiwayatPage> {
   }
 
   Future<void> _loadActivities() async {
-    const baseUrl = appBaseUrl;
 
     try {
       final response = await http.get(
-        Uri.parse('http://lann-china.pteroq.biz.id:2996/getMyActivity?key=${widget.sessionKey}'),
+        Uri.parse('$baseUrl/getMyActivity?key=${widget.sessionKey}'),
       ).timeout(const Duration(seconds: 10));
 
       if (response.statusCode == 200) {

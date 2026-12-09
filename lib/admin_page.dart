@@ -4,7 +4,8 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'theme/neo.dart';
-
+import 'api.dart';
+final baseUrl = Api.api;
 class AdminPage extends StatefulWidget {
   final String sessionKey;
 
@@ -42,7 +43,7 @@ class _AdminPageState extends State<AdminPage> {
   Future<void> _fetchUsers() async {
     setState(() => isLoading = true);
     try {
-      final res = await http.get(Uri.parse('http://lann-china.pteroq.biz.id:2996/listUsers?key=$sessionKey'));
+      final res = await http.get(Uri.parse('$baseUrl/listUsers?key=$sessionKey'));
       final data = jsonDecode(res.body);
       if (data['valid'] == true && data['authorized'] == true) {
         fullUserList = data['users'] ?? [];
@@ -76,7 +77,7 @@ class _AdminPageState extends State<AdminPage> {
     if (username.isEmpty) { _alert('Perhatian', 'Masukkan username yang ingin dihapus.', isError: true); return; }
     setState(() => isLoading = true);
     try {
-      final res = await http.get(Uri.parse('http://lann-china.pteroq.biz.id:2996/deleteUser?key=$sessionKey&username=$username'));
+      final res = await http.get(Uri.parse('#$baseUrl/deleteUser?key=$sessionKey&username=$username'));
       final data = jsonDecode(res.body);
       if (data['deleted'] == true) {
         _alert('Berhasil', "User '${data['user']['username']}' telah dihapus.");
@@ -101,7 +102,7 @@ class _AdminPageState extends State<AdminPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          'http://lann-china.pteroq.biz.id:2996/userAdd?key=$sessionKey&username=$username&password=$password&day=$day&role=$newUserRole'));
+          '$baseUrl/userAdd?key=$sessionKey&username=$username&password=$password&day=$day&role=$newUserRole'));
       final data = jsonDecode(res.body);
       if (data['created'] == true) {
         _alert('Sukses', "Akun '${data['user']['username']}' berhasil dibuat.");

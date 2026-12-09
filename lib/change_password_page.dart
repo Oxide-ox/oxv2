@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'api.dart';
+final baseUrl = Api.api;
 import 'theme/neo.dart';
 
 class ChangePasswordPage extends StatefulWidget {
@@ -86,7 +87,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.post(
-        Uri.parse("$appBaseUrl/changepass"),
+        Uri.parse("$baseUrl/changepass"),
         body: {
           "username": widget.username,
           "oldPass": oldPass,

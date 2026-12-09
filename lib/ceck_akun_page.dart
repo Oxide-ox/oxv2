@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'api.dart'; 
+final baseUrl = Api.api;
 import 'theme/neo.dart';
 
 class CekAkunPage extends StatefulWidget {
@@ -44,7 +45,7 @@ class _CekAkunPageState extends State<CekAkunPage> {
     try {
       // Hit API /myInfo dari backend lu
       final res = await http.get(Uri.parse(
-        '$appBaseUrl/myInfo?username=$username&password=$password&androidId=cek_akun&key=cek_akun',
+        '$baseUrl/myInfo?username=$username&password=$password&androidId=cek_akun&key=cek_akun',
       )).timeout(const Duration(seconds: 10));
 
       final data = jsonDecode(res.body);

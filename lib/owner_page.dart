@@ -4,6 +4,8 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'theme/neo.dart';
+import 'api.dart';
+final baseUrl = Api.api;
 
 class OwnerPage extends StatefulWidget {
   final String sessionKey;
@@ -24,7 +26,7 @@ class _OwnerPageState extends State<OwnerPage> {
   List<dynamic> fullUserList = [];
   List<dynamic> filteredList = [];
 
-  final List<String> roleOptions = ['developer', 'all_akses', 'owner', 'vip', 'reseller', 'member'];
+  final List<String> roleOptions = ['developer', 'team', 'staff', 'owner', 'vip', 'reseller', 'member'];
   String selectedRole = 'member';
 
   int currentPage = 1;
@@ -50,7 +52,7 @@ class _OwnerPageState extends State<OwnerPage> {
   Future<void> _fetchUsers() async {
     setState(() => isLoading = true);
     try {
-      final res = await http.get(Uri.parse('http://lann-china.pteroq.biz.id:2996/listUsers?key=$sessionKey'));
+      final res = await http.get(Uri.parse('$baseUrl/listUsers?key=$sessionKey'));
       final data = jsonDecode(res.body);
       if (data['valid'] == true && data['authorized'] == true) {
         fullUserList = data['users'] ?? [];
@@ -84,7 +86,7 @@ class _OwnerPageState extends State<OwnerPage> {
     if (username.isEmpty) { _alert("Peringatan", "Masukkan username yang ingin dihapus."); return; }
     setState(() => isLoading = true);
     try {
-      final res = await http.get(Uri.parse('http://lann-china.pteroq.biz.id:2996/deleteUser?key=$sessionKey&username=$username'));
+      final res = await http.get(Uri.parse('$baseUrl/deleteUser?key=$sessionKey&username=$username'));
       final data = jsonDecode(res.body);
       if (data['deleted'] == true) {
         _alert("Sukses", "User berhasil dihapus.");
@@ -107,7 +109,7 @@ class _OwnerPageState extends State<OwnerPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          'http://lann-china.pteroq.biz.id:2996/userAdd?key=$sessionKey&username=$u&password=$p&day=$d&role=$newUserRole'));
+          '$baseUrl/userAdd?key=$sessionKey&username=$u&password=$p&day=$d&role=$newUserRole'));
       final data = jsonDecode(res.body);
       if (data['created'] == true) {
         _alert("Sukses", "Akun berhasil dibuat sebagai ${newUserRole.toUpperCase()}.");
@@ -131,7 +133,7 @@ class _OwnerPageState extends State<OwnerPage> {
     if (u.isEmpty || d.isEmpty) { _alert("Peringatan", "Semua field wajib diisi."); return; }
     setState(() => isLoading = true);
     try {
-      final res = await http.get(Uri.parse('http://lann-china.pteroq.biz.id:2996/editUser?key=$sessionKey&username=$u&addDays=$d'));
+      final res = await http.get(Uri.parse('$baseUrl/editUser?key=$sessionKey&username=$u&addDays=$d'));
       final data = jsonDecode(res.body);
       if (data['edited'] == true) {
         _alert("Sukses", "Durasi berhasil diperbarui.");

@@ -1,18 +1,64 @@
-// Konfigurasi API — base URL server.
-// UBAH URL SERVER DI SINI SAJA (1 tempat untuk semua fitur).
-const String appBaseUrl = 'http://lann-china.pteroq.biz.id:2996';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 
-class ApiConfig {
-  static String? _cachedBaseUrl;
+class Api {
+  static const String _fallbackUrl = 'http://157.230.253.1:2000';
 
-  /// Base URL server (synchronous, mengikuti [appBaseUrl]).
-  static String get baseUrl => _cachedBaseUrl ?? appBaseUrl;
+  static const String _remoteConfigUrl =
+      'https://raw.githubusercontent.com/virzst/Virzdb/main/x.json';
 
-  /// Base URL server (async, untuk kompatibilitas).
-  static Future<String> get baseUrlAsync async => baseUrl;
+  static String _baseUrl = _fallbackUrl;
 
-  /// Override base URL (misalnya dari pengaturan server).
-  static void setBaseUrl(String url) {
-    _cachedBaseUrl = url.endsWith('/') ? url.substring(0, url.length - 1) : url;
+  static String get api => _baseUrl;
+
+  static bool get isUsingFallback => _baseUrl == _fallbackUrl;
+
+  static Future<void> loadGh() async {
+    try {
+      final response = await http
+          .get(
+            Uri.parse(_remoteConfigUrl),
+            headers: const {
+              'Accept': 'application/json',
+              'Cache-Control': 'no-cache',
+            },
+          )
+          .timeout(const Duration(seconds: 5));
+
+      if (response.statusCode != 200) {
+        _baseUrl = _fallbackUrl;
+        return;
+      }
+
+      final dynamic decoded = json.decode(response.body);
+      if (decoded is! Map<String, dynamic>) {
+        _baseUrl = _fallbackUrl;
+        return;
+      }
+
+      final String? remoteUrl = decoded['x']?.toString().trim();
+      if (_isValidBaseUrl(remoteUrl)) {
+        _baseUrl = _normalizeBaseUrl(remoteUrl!);
+      } else {
+        _baseUrl = _fallbackUrl;
+      }
+    } catch (_) {
+      _baseUrl = _fallbackUrl;
+    }
   }
-}
+
+  static bool _isValidBaseUrl(String? url) {
+    if (url == null || url.isEmpty) return false;
+
+    final uri = Uri.tryParse(url);
+    if (uri == null) return false;
+    if (!uri.hasScheme || !uri.hasAuthority) return false;
+    if (uri.scheme != 'http' && uri.scheme != 'https') return false;
+
+    return true;
+  }
+
+  static String _normalizeBaseUrl(String url) {
+    return url.endsWith('/') ? url.substring(0, url.length - 1) : url;
+  }
+}   

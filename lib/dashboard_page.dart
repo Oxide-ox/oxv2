@@ -28,6 +28,7 @@ import 'role_upgrade_page.dart';
 import 'info_page.dart';
 import 'theme/neo.dart';
 import 'api.dart';
+final baseUrl = Api.api;
 import 'story_section.dart';
 
 const Color _neonPurple = Color(0xFF9D00FF);
@@ -188,7 +189,7 @@ class _DashboardPageState extends State<DashboardPage>
   }
 
   void _connectWS() {
-    channel = WebSocketChannel.connect(Uri.parse('http://vikaa.cata.web.id:3754'));
+    channel = WebSocketChannel.connect(Uri.parse('$baseUrl'));
     channel.sink.add(jsonEncode({'type': 'validate', 'key': sessionKey, 'androidId': androidId}));
     channel.sink.add(jsonEncode({'type': 'stats'}));
 
@@ -920,16 +921,16 @@ class _DashboardPageState extends State<DashboardPage>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Friend', style: TextStyle(color: Neo.black, fontSize: 14, fontWeight: FontWeight.w800)),
+                        Text('Foundwet', style: TextStyle(color: Neo.black, fontSize: 14, fontWeight: FontWeight.w800)),
                         SizedBox(height: 2),
-                        Text('@Rockin_cecee', style: TextStyle(color: Neo.textMuted, fontSize: 11)),
+                        Text('@SARXXGANTENG', style: TextStyle(color: Neo.textMuted, fontSize: 11)),
                       ],
                     ),
                   ),
                   const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Neo.textMuted),
                 ],
               ),
-              onTap: () => _openUrl('https://t.me/Rockin_cecee'),
+              onTap: () => _openUrl('https://t.me/SARXXGANTENG'),
             ),
           ),
           const SizedBox(height: 24),

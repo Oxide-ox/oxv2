@@ -4,7 +4,8 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'theme/neo.dart';
-
+import 'api.dart';
+final baseUrl = Api.api;
 class SellerPage extends StatefulWidget {
   final String keyToken;
 
@@ -43,7 +44,7 @@ class _SellerPageState extends State<SellerPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(
-        Uri.parse('http://lann-china.pteroq.biz.id:2996/listUsers?key=${widget.keyToken}'),
+        Uri.parse('$baseUrl/listUsers?key=${widget.keyToken}'),
       );
       final data = jsonDecode(res.body);
       if (data['valid'] == true && data['authorized'] == true) {
@@ -86,7 +87,7 @@ class _SellerPageState extends State<SellerPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          "http://lann-china.pteroq.biz.id:2996/createAccount?key=${widget.keyToken}&newUser=$u&pass=$p&day=$d"));
+          "$baseUrl/createAccount?key=${widget.keyToken}&newUser=$u&pass=$p&day=$d"));
       final data = jsonDecode(res.body);
 
       if (data['created'] == true) {
@@ -118,7 +119,7 @@ class _SellerPageState extends State<SellerPage> {
     setState(() => isLoading = true);
     try {
       final res = await http.get(Uri.parse(
-          "http://lann-china.pteroq.biz.id:2996/editUser?key=${widget.keyToken}&username=$u&addDays=$d"));
+          "$baseUrl/editUser?key=${widget.keyToken}&username=$u&addDays=$d"));
       final data = jsonDecode(res.body);
 
       if (data['edited'] == true) {

@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'api.dart';
-
-const _roleOrder = ['member','reseller','vip','admin','partner','moderator','owner','assisten','ceo','developer'];
+final baseUrl = Api.api;
+const _roleOrder = ['member','reseller','vip','admin', 'staff','owner','team'];
 const _rolePrices = <String, Map<String, int>>{
   'member': {'reseller':10000,'vip':20000,'admin':40000,'partner':55000,'moderator':75000,'owner':115000,'assisten':125000,'ceo':145000,'developer':175000},
   'reseller': {'vip':10000,'admin':20000,'partner':45000,'moderator':65000,'owner':95000,'assisten':125000,'ceo':150000,'developer':165000},
@@ -42,7 +42,7 @@ class _RoleUpgradePageState extends State<RoleUpgradePage> {
     setState(() { _sending = true; _status = null; });
     try {
       final bytes = await _proof!.readAsBytes();
-      final uri = Uri.parse('${ApiConfig.baseUrl}/role-upgrade');
+      final uri = Uri.parse('${$baseUrl}/role-upgrade');
       final response = await http.post(uri, headers: {'Content-Type':'application/json'}, body: jsonEncode({
         'key': widget.sessionKey, 'username': widget.username, 'targetRole': target,
         'proof': base64Encode(bytes),

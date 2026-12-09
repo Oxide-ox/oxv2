@@ -11,6 +11,7 @@ import 'splash.dart';
 import 'ceck_akun_page.dart'; // ✅ IMPORT HALAMAN CEK AKUN
 
 import 'api.dart';
+final baseUrl = Api.api;
 import 'theme/neo.dart';
 
 class LoginPage extends StatefulWidget {
@@ -104,7 +105,7 @@ class _LoginPageState extends State<LoginPage>
 
       if (savedUser != null && savedPass != null && savedKey != null) {
         final res = await http.get(Uri.parse(
-            '$appBaseUrl/myInfo?username=$savedUser&password=$savedPass&androidId=$_androidId&key=$savedKey'));
+            '$baseUrl/myInfo?username=$savedUser&password=$savedPass&androidId=$_androidId&key=$savedKey'));
         final data = jsonDecode(res.body);
         if (data['valid'] == true && mounted) {
           _goSplash(
@@ -133,7 +134,7 @@ class _LoginPageState extends State<LoginPage>
     setState(() => _isLoading = true);
 
     try {
-      final res = await http.post(Uri.parse('$appBaseUrl/validate'), body: {
+      final res = await http.post(Uri.parse('$baseUrl/validate'), body: {
         'username': username,
         'password': password,
         'androidId': _androidId ?? 'unknown',
@@ -292,7 +293,7 @@ class _LoginPageState extends State<LoginPage>
                   onPressed: () async {
                     Navigator.pop(ctx);
                     // GANTI USERNAME TELEGRAM LU
-                    await launchUrl(Uri.parse('https://t.me/RamzMd'),
+                    await launchUrl(Uri.parse('https://t.me/Virzofc'),
                         mode: LaunchMode.externalApplication);
                   },
                 ),
@@ -654,7 +655,7 @@ class _BuyAccessPageState extends State<BuyAccessPage> {
     try {
       final bytes = await _proof!.readAsBytes();
       final response = await http.post(
-        Uri.parse('$appBaseUrl/access-purchase'),
+        Uri.parse('$baseUrl/access-purchase'),
         headers: {'Content-Type':'application/json'},
         body: jsonEncode({
           'role': _selected['name'],
@@ -688,7 +689,7 @@ class _BuyAccessPageState extends State<BuyAccessPage> {
     _statusTimer = Timer.periodic(const Duration(seconds: 8), (_) async {
       if (!mounted || _requestId == null || _decisionShown) return;
       try {
-        final uri = Uri.parse('$appBaseUrl/access-purchase/status').replace(queryParameters: {
+        final uri = Uri.parse('$baseUrl/access-purchase/status').replace(queryParameters: {
           'username': _username.text.trim(), 'id': _requestId!,
         });
         final response = await http.get(uri).timeout(const Duration(seconds: 8));

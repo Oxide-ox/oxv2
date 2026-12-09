@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 import 'api.dart';
-
+final baseUrl = Api.api;
 /// Checks server-controlled update/maintenance flags before showing the app.
 /// If the API is unreachable, the existing app remains usable.
 class AppStatusGate extends StatefulWidget {
@@ -36,7 +36,7 @@ class _AppStatusGateState extends State<AppStatusGate> {
   Future<void> _refreshStatus() async {
     try {
       final response = await http
-          .get(Uri.parse('${ApiConfig.baseUrl}/app-status'), headers: const {'Cache-Control': 'no-cache'})
+          .get(Uri.parse('${baseUrl}/app-status'), headers: const {'Cache-Control': 'no-cache'})
           .timeout(const Duration(seconds: 5));
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
