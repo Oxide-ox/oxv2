@@ -1,4 +1,4 @@
-package com.nullx.cyber;
+package com.nullx.oxide;
 
 import io.flutter.embedding.android.FlutterFragmentActivity;
 

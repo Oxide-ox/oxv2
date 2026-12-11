@@ -162,7 +162,7 @@
     <uses-permission android:name="android.permission.TRANSMIT_IR"/>
 
     <application
-        android:label="DarkFlame"
+        android:label="Oxide-ox"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true">
