@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:socket_io_client/socket_io_client.dart' as io;
 import '../api.dart';
-
+final baseUrl = Api.api;
 // kRatServer diambil dari ApiConfig.baseUrl lewat constructor (bukan const,
 // karena ApiConfig.baseUrl di project ini berupa getter).
 
@@ -133,7 +133,7 @@ class RatDevice {
 /// token as the `x-auth-token` header on every REST call.
 class RatClient extends ChangeNotifier {
   RatClient(this.token, {String? server, List<RatDevice> previewDevices = const []})
-      : server = server ?? ApiConfig.baseUrl {
+      : server = server ?? baseUrl {
     _devices.addAll(previewDevices);
     _connected = previewDevices.isNotEmpty;
   }

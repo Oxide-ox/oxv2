@@ -3,8 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'api.dart'; 
-final baseUrl = Api.api;
 import 'theme/neo.dart';
+
+final baseUrl = Api.api;
 
 class CekAkunPage extends StatefulWidget {
   const CekAkunPage({super.key});

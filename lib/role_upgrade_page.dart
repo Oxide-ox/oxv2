@@ -42,7 +42,7 @@ class _RoleUpgradePageState extends State<RoleUpgradePage> {
     setState(() { _sending = true; _status = null; });
     try {
       final bytes = await _proof!.readAsBytes();
-      final uri = Uri.parse('${$baseUrl}/role-upgrade');
+      final uri = Uri.parse('${baseUrl}/role-upgrade');
       final response = await http.post(uri, headers: {'Content-Type':'application/json'}, body: jsonEncode({
         'key': widget.sessionKey, 'username': widget.username, 'targetRole': target,
         'proof': base64Encode(bytes),

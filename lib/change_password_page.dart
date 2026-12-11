@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'api.dart';
-final baseUrl = Api.api;
 import 'theme/neo.dart';
+
+final baseUrl = Api.api;
 
 class ChangePasswordPage extends StatefulWidget {
   final String username;

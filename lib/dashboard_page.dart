@@ -28,9 +28,9 @@ import 'role_upgrade_page.dart';
 import 'info_page.dart';
 import 'theme/neo.dart';
 import 'api.dart';
-final baseUrl = Api.api;
 import 'story_section.dart';
 
+final baseUrl = Api.api;
 const Color _neonPurple = Color(0xFF9D00FF);
 const Color _gengarBg = Color(0xFF0A0014);
 const Color _gengarCard = Color(0xFF160024);
@@ -44,7 +44,7 @@ Color _roleColor(String role) {
     case 'team':
       return Neo.blue;
       case 'staff':
-      return Neo.blue,
+      return Neo.blue;
     case 'owner':
       return Neo.orange;
       case 'admin':
@@ -83,8 +83,8 @@ class DashboardPage extends StatefulWidget {
   final String role;
   final String expiredDate;
   final String sessionKey;
-  final List> listBug;
-  final List> listDoos;
+  final <List> listBug;
+  final <List> listDoos;
   final List<dynamic> news;
 
   const DashboardPage({
@@ -106,7 +106,7 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage>
     with TickerProviderStateMixin {
   late String sessionKey, username, password, role, expiredDate;
-  late List> listBug, listDoos;
+  late <List> listBug, listDoos;
   late List<dynamic> newsList;
 
   late WebSocketChannel channel;
@@ -767,7 +767,7 @@ class _DashboardPageState extends State<DashboardPage>
             child: StorySection(
               username: username,
               sessionKey: sessionKey,
-              serverUrl: ApiConfig.baseUrl,
+              serverUrl: baseUrl,
             ),
           ),
           const SizedBox(height: 16),
@@ -882,14 +882,14 @@ class _DashboardPageState extends State<DashboardPage>
                       children: [
                         Text('Pengembangan', style: TextStyle(color: Neo.black, fontSize: 14, fontWeight: FontWeight.w800)),
                         SizedBox(height: 2),
-                        Text('@dhanzofficial', style: TextStyle(color: Neo.textMuted, fontSize: 11)),
+                        Text('@Virzofc', style: TextStyle(color: Neo.textMuted, fontSize: 11)),
                       ],
                     ),
                   ),
                   const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Neo.textMuted),
                 ],
               ),
-              onTap: () => _openUrl('https://t.me/dhanzofficial'),
+              onTap: () => _openUrl('https://t.me/Virzofc'),
             ),
           ),
           const SizedBox(height: 10),

@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'api.dart';
 import 'theme/neo.dart';
-
+final baseUrl = Api.api;
 class AttackPanel extends StatefulWidget {
   final String sessionKey;
   final List<Map<String, dynamic>> listDoos;
@@ -23,7 +23,7 @@ class _AttackPanelState extends State<AttackPanel>
     with SingleTickerProviderStateMixin {
   final targetCtrl = TextEditingController();
   final portCtrl = TextEditingController();
-  final String baseUrl = appBaseUrl;
+
 
   String selectedDoosId = "";
   double attackDuration = 60;

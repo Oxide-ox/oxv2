@@ -1,11 +1,13 @@
 import 'api.dart';
-final baseUrl = Api.api;
+
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'theme/neo.dart';
+
+final baseUrl = Api.api;
 
 class BugSenderPage extends StatefulWidget {
   final String sessionKey;
