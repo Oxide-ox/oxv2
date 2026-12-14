@@ -12,7 +12,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:video_player/video_player.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:battery_plus/battery_plus.dart';
-
+import 'theme/neo.dart';
 import 'admin_page.dart';
 import 'owner_page.dart';
 import 'home_page.dart';
@@ -26,7 +26,6 @@ import 'profile_page.dart';
 import 'riwayat_page.dart';
 import 'role_upgrade_page.dart';
 import 'info_page.dart';
-import 'theme/neo.dart';
 import 'api.dart';
 import 'story_section.dart';
 
@@ -83,8 +82,8 @@ class DashboardPage extends StatefulWidget {
   final String role;
   final String expiredDate;
   final String sessionKey;
-  final <List> listBug;
-  final <List> listDoos;
+  final List<dynamic> listBug;
+  final List<dynamic> listDoos;
   final List<dynamic> news;
 
   const DashboardPage({
@@ -106,7 +105,7 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage>
     with TickerProviderStateMixin {
   late String sessionKey, username, password, role, expiredDate;
-  late <List> listBug, listDoos;
+  late List<dynamic> listBug, listDoos;
   late List<dynamic> newsList;
 
   late WebSocketChannel channel;

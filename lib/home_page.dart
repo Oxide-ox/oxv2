@@ -6,9 +6,8 @@ import 'package:video_player/video_player.dart';
 import 'package:chewie/chewie.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import 'api.dart';
 import 'theme/neo.dart';
+import 'api.dart';
 
 // ✅ IMPORT FILE LAYOUT BUG YANG UDAH DIPISAH
 import 'bug_orbit.dart';
@@ -16,7 +15,7 @@ import 'bug_geser.dart';
 import 'bug_scroll.dart';
 import 'bug_simple.dart';
 
-final baseUrl = Api.api
+final baseUrl = Api.api;
 
 Color _roleColor(String role) {
   switch (role.toLowerCase()) {

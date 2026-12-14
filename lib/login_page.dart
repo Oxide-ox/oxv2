@@ -7,12 +7,12 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:image_picker/image_picker.dart';
+import 'theme/neo.dart';
 import 'splash.dart';
 import 'ceck_akun_page.dart'; // ✅ IMPORT HALAMAN CEK AKUN
 
 import 'api.dart';
 final baseUrl = Api.api;
-import 'theme/neo.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
