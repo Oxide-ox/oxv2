@@ -42,11 +42,11 @@ Color _roleColor(String role) {
       return Neo.purple;
     case 'team':
       return Neo.blue;
-      case 'staff':
+    case 'staff':
       return Neo.blue;
     case 'owner':
       return Neo.orange;
-      case 'admin':
+    case 'admin':
       return Neo.cyan;
     case 'reseller':
       return Neo.cyan;
@@ -246,7 +246,15 @@ class _DashboardPageState extends State<DashboardPage>
         _navigate(InfoPage(sessionKey: sessionKey));
         break;
       case 3:
-        _navigate(ToolsPage(sessionKey: sessionKey, userRole: role, listDoos: listDoos));
+        _navigate(
+          ToolsPage(
+            sessionKey: sessionKey,
+            userRole: role,
+            listDoos: List>.from(
+              listDoos.whereType(),
+            ),
+          ),
+        );
         break;
       case 4:
         _navigate(const Theme3DPage());
@@ -325,7 +333,9 @@ class _DashboardPageState extends State<DashboardPage>
                     HomePage(
                       username: username,
                       password: password,
-                      listBug: listBug,
+                      listBug: List>.from(
+                        listBug.whereType(),
+                      ),
                       role: role,
                       expiredDate: expiredDate,
                       sessionKey: sessionKey,
