@@ -8,10 +8,9 @@ import 'admin_page.dart';
 import 'owner_page.dart';
 import 'landing.dart';
 import 'api.dart';
-import 'fingerprint_gate_page.dart'; 
+import 'fingerprint_gate_page.dart';
 import 'app_status_gate.dart';
-// 👇 IMPORT CONTROLLER TEMA
-import 'theme_controller.dart'; 
+import 'theme_controller.dart';
 
 // ─────────────────────────────────────────────
 //  COLOR SYSTEM
@@ -69,46 +68,46 @@ class _AppTheme {
     scaffoldBackgroundColor: _C.bg,
 
     colorScheme: const ColorScheme.dark(
-      brightness:             Brightness.dark,
-      primary:                _C.blueLight,
-      onPrimary:              _C.bg,
-      primaryContainer:       _C.steel,
-      onPrimaryContainer:     _C.frost,
-      secondary:              _C.chrome,
-      onSecondary:            _C.bg,
-      secondaryContainer:     _C.borderLit,
-      onSecondaryContainer:   _C.text,
-      tertiary:               _C.green,
-      onTertiary:             _C.bg,
-      error:                  _C.red,
-      onError:                _C.text,
-      surface:                _C.surface,
-      onSurface:              _C.text,
+      brightness:              Brightness.dark,
+      primary:                 _C.blueLight,
+      onPrimary:               _C.bg,
+      primaryContainer:        _C.steel,
+      onPrimaryContainer:      _C.frost,
+      secondary:               _C.chrome,
+      onSecondary:             _C.bg,
+      secondaryContainer:      _C.borderLit,
+      onSecondaryContainer:    _C.text,
+      tertiary:                _C.green,
+      onTertiary:              _C.bg,
+      error:                   _C.red,
+      onError:                 _C.text,
+      surface:                 _C.surface,
+      onSurface:               _C.text,
       surfaceContainerHighest: _C.card,
-      outline:                _C.border,
-      outlineVariant:         _C.borderLit,
-      shadow:                 Colors.black,
-      scrim:                  Colors.black87,
-      inverseSurface:         _C.frost,
-      onInverseSurface:       _C.bg,
-      inversePrimary:         _C.steel,
+      outline:                 _C.border,
+      outlineVariant:          _C.borderLit,
+      shadow:                  Colors.black,
+      scrim:                   Colors.black87,
+      inverseSurface:          _C.frost,
+      onInverseSurface:        _C.bg,
+      inversePrimary:          _C.steel,
     ),
 
     appBarTheme: const AppBarTheme(
-      backgroundColor:      _C.surface,
-      foregroundColor:      _C.text,
-      elevation:            0,
+      backgroundColor:        _C.surface,
+      foregroundColor:        _C.text,
+      elevation:              0,
       scrolledUnderElevation: 0,
-      centerTitle:          false,
+      centerTitle:            false,
       titleTextStyle: TextStyle(
-        fontFamily:   _font,
-        fontSize:     18,
-        fontWeight:   FontWeight.w600,
-        color:        _C.text,
+        fontFamily:    _font,
+        fontSize:      18,
+        fontWeight:    FontWeight.w600,
+        color:         _C.text,
         letterSpacing: 0.4,
       ),
-      iconTheme:        IconThemeData(color: _C.chrome,    size: 22),
-      actionsIconTheme: IconThemeData(color: _C.textSub,   size: 20),
+      iconTheme:        IconThemeData(color: _C.chrome,  size: 22),
+      actionsIconTheme: IconThemeData(color: _C.textSub, size: 20),
       systemOverlayStyle: SystemUiOverlayStyle(
         statusBarColor:                    Colors.transparent,
         statusBarIconBrightness:           Brightness.light,
@@ -163,8 +162,8 @@ class _AppTheme {
           return _C.chrome;
         }),
         side: WidgetStateProperty.resolveWith((s) {
-          if (s.contains(WidgetState.pressed)) return const BorderSide(color: _C.chrome,     width: 1.5);
-          if (s.contains(WidgetState.focused)) return const BorderSide(color: _C.blueLight,  width: 1.5);
+          if (s.contains(WidgetState.pressed)) return const BorderSide(color: _C.chrome,    width: 1.5);
+          if (s.contains(WidgetState.focused)) return const BorderSide(color: _C.blueLight, width: 1.5);
           return const BorderSide(color: _C.borderLit, width: 1);
         }),
         backgroundColor: WidgetStateProperty.resolveWith((s) {
@@ -204,9 +203,9 @@ class _AppTheme {
     ),
 
     inputDecorationTheme: InputDecorationTheme(
-      filled:      false,
-      fillColor:   Colors.transparent,
-      hoverColor:  _C.card,
+      filled:         false,
+      fillColor:      Colors.transparent,
+      hoverColor:     _C.card,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -232,12 +231,12 @@ class _AppTheme {
         borderRadius: BorderRadius.circular(12),
         borderSide:   const BorderSide(color: _C.textDim, width: 1),
       ),
-      labelStyle:          const TextStyle(color: _C.textSub,  fontSize: 13),
-      hintStyle:           const TextStyle(color: _C.textDim,  fontSize: 13),
-      errorStyle:          const TextStyle(color: _C.red,      fontSize: 11),
-      prefixIconColor:     _C.textSub,
-      suffixIconColor:     _C.textSub,
-      floatingLabelStyle:  const TextStyle(color: _C.blueLight, fontSize: 12),
+      labelStyle:         const TextStyle(color: _C.textSub,   fontSize: 13),
+      hintStyle:          const TextStyle(color: _C.textDim,   fontSize: 13),
+      errorStyle:         const TextStyle(color: _C.red,       fontSize: 11),
+      prefixIconColor:    _C.textSub,
+      suffixIconColor:    _C.textSub,
+      floatingLabelStyle: const TextStyle(color: _C.blueLight, fontSize: 12),
     ),
 
     chipTheme: ChipThemeData(
@@ -252,10 +251,10 @@ class _AppTheme {
         borderRadius: BorderRadius.circular(8),
         side:         const BorderSide(color: _C.border),
       ),
-      side:            const BorderSide(color: _C.border),
-      elevation:       0,
-      pressElevation:  0,
-      showCheckmark:   false,
+      side:           const BorderSide(color: _C.border),
+      elevation:      0,
+      pressElevation: 0,
+      showCheckmark:  false,
     ),
 
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
@@ -269,8 +268,8 @@ class _AppTheme {
     ),
 
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor:  _C.surface,
-      indicatorColor:   _C.steel.withOpacity(0.45),
+      backgroundColor: _C.surface,
+      indicatorColor:  _C.steel.withOpacity(0.45),
       iconTheme: WidgetStateProperty.resolveWith((s) {
         if (s.contains(WidgetState.selected)) return const IconThemeData(color: _C.blueLight, size: 22);
         return const IconThemeData(color: _C.textDim, size: 22);
@@ -287,21 +286,21 @@ class _AppTheme {
     ),
 
     navigationRailTheme: NavigationRailThemeData(
-      backgroundColor:            _C.surface,
-      selectedIconTheme:          const IconThemeData(color: _C.blueLight, size: 22),
-      unselectedIconTheme:        const IconThemeData(color: _C.textDim,   size: 22),
-      selectedLabelTextStyle:     const TextStyle(color: _C.blueLight, fontSize: 11, fontFamily: _font, fontWeight: FontWeight.w600),
-      unselectedLabelTextStyle:   const TextStyle(color: _C.textDim,   fontSize: 11, fontFamily: _font),
-      indicatorColor:             _C.steel.withOpacity(0.4),
-      elevation:                  0,
-      useIndicator:               true,
+      backgroundColor:          _C.surface,
+      selectedIconTheme:        const IconThemeData(color: _C.blueLight, size: 22),
+      unselectedIconTheme:      const IconThemeData(color: _C.textDim,   size: 22),
+      selectedLabelTextStyle:   const TextStyle(color: _C.blueLight, fontSize: 11, fontFamily: _font, fontWeight: FontWeight.w600),
+      unselectedLabelTextStyle: const TextStyle(color: _C.textDim,   fontSize: 11, fontFamily: _font),
+      indicatorColor:           _C.steel.withOpacity(0.4),
+      elevation:                0,
+      useIndicator:             true,
     ),
 
-    drawerTheme: DrawerThemeData(
-      backgroundColor:   _C.surface,
-      elevation:         0,
-      surfaceTintColor:  Colors.transparent,
-      shape: const RoundedRectangleBorder(
+    drawerTheme: const DrawerThemeData(
+      backgroundColor:  _C.surface,
+      elevation:        0,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topRight:    Radius.circular(24),
           bottomRight: Radius.circular(24),
@@ -310,8 +309,8 @@ class _AppTheme {
     ),
 
     dialogTheme: DialogThemeData(
-      backgroundColor: _C.card,
-      elevation:       0,
+      backgroundColor:  _C.card,
+      elevation:        0,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
@@ -334,16 +333,16 @@ class _AppTheme {
 
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor:      _C.surface,
-      modalBackgroundColor:  _C.surface,
-      elevation:             0,
-      modalElevation:        0,
+      modalBackgroundColor: _C.surface,
+      elevation:            0,
+      modalElevation:       0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      showDragHandle:   true,
-      dragHandleColor:  _C.borderLit,
-      dragHandleSize:   Size(40, 4),
-      clipBehavior:     Clip.antiAlias,
+      showDragHandle:  true,
+      dragHandleColor: _C.borderLit,
+      dragHandleSize:  Size(40, 4),
+      clipBehavior:    Clip.antiAlias,
     ),
 
     snackBarTheme: SnackBarThemeData(
@@ -359,14 +358,14 @@ class _AppTheme {
     ),
 
     tabBarTheme: TabBarThemeData(
-      labelColor:              _C.blueLight,
-      unselectedLabelColor:    _C.textDim,
-      indicatorColor:          _C.blueLight,
-      indicatorSize:           TabBarIndicatorSize.label,
-      labelStyle:              const TextStyle(fontFamily: _font, fontSize: 13, fontWeight: FontWeight.w600),
-      unselectedLabelStyle:    const TextStyle(fontFamily: _font, fontSize: 13),
-      overlayColor:            WidgetStateProperty.all(_C.blueLight.withOpacity(0.06)),
-      dividerColor:            _C.border,
+      labelColor:           _C.blueLight,
+      unselectedLabelColor: _C.textDim,
+      indicatorColor:       _C.blueLight,
+      indicatorSize:        TabBarIndicatorSize.label,
+      labelStyle:           const TextStyle(fontFamily: _font, fontSize: 13, fontWeight: FontWeight.w600),
+      unselectedLabelStyle: const TextStyle(fontFamily: _font, fontSize: 13),
+      overlayColor:         WidgetStateProperty.all(_C.blueLight.withOpacity(0.06)),
+      dividerColor:         _C.border,
     ),
 
     listTileTheme: const ListTileThemeData(
@@ -421,14 +420,14 @@ class _AppTheme {
     ),
 
     sliderTheme: SliderThemeData(
-      activeTrackColor:    _C.blueLight,
-      inactiveTrackColor:  _C.border,
-      thumbColor:          _C.blueLight,
-      overlayColor:        _C.blueLight.withOpacity(0.12),
-      valueIndicatorColor: _C.steel,
+      activeTrackColor:        _C.blueLight,
+      inactiveTrackColor:      _C.border,
+      thumbColor:              _C.blueLight,
+      overlayColor:            _C.blueLight.withOpacity(0.12),
+      valueIndicatorColor:     _C.steel,
       valueIndicatorTextStyle: const TextStyle(color: _C.text, fontSize: 12, fontFamily: _font),
-      trackHeight:         3,
-      thumbShape:          const RoundSliderThumbShape(enabledThumbRadius: 7),
+      trackHeight:             3,
+      thumbShape:              const RoundSliderThumbShape(enabledThumbRadius: 7),
     ),
 
     progressIndicatorTheme: const ProgressIndicatorThemeData(
@@ -503,8 +502,8 @@ class _AppTheme {
       headlineLarge:  TextStyle(fontFamily: _font, fontSize: 32, fontWeight: FontWeight.w700, color: _C.text, letterSpacing: -0.3),
       headlineMedium: TextStyle(fontFamily: _font, fontSize: 26, fontWeight: FontWeight.w600, color: _C.text, letterSpacing: -0.2),
       headlineSmall:  TextStyle(fontFamily: _font, fontSize: 22, fontWeight: FontWeight.w600, color: _C.text),
-      titleLarge:     TextStyle(fontFamily: _font, fontSize: 18, fontWeight: FontWeight.w600, color: _C.text, letterSpacing:  0.2),
-      titleMedium:    TextStyle(fontFamily: _font, fontSize: 15, fontWeight: FontWeight.w500, color: _C.text, letterSpacing:  0.1),
+      titleLarge:     TextStyle(fontFamily: _font, fontSize: 18, fontWeight: FontWeight.w600, color: _C.text,    letterSpacing:  0.2),
+      titleMedium:    TextStyle(fontFamily: _font, fontSize: 15, fontWeight: FontWeight.w500, color: _C.text,    letterSpacing:  0.1),
       titleSmall:     TextStyle(fontFamily: _font, fontSize: 13, fontWeight: FontWeight.w500, color: _C.textSub),
       bodyLarge:      TextStyle(fontFamily: _font, fontSize: 16, fontWeight: FontWeight.w400, color: _C.text,    height: 1.6),
       bodyMedium:     TextStyle(fontFamily: _font, fontSize: 14, fontWeight: FontWeight.w400, color: _C.text,    height: 1.6),
@@ -530,8 +529,8 @@ class _SteelTransitionBuilder extends PageTransitionsBuilder {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    final inCurve  = CurvedAnimation(parent: animation,          curve: Curves.easeOutCubic);
-    final outCurve = CurvedAnimation(parent: secondaryAnimation,  curve: Curves.easeInCubic);
+    final inCurve  = CurvedAnimation(parent: animation,         curve: Curves.easeOutCubic);
+    final outCurve = CurvedAnimation(parent: secondaryAnimation, curve: Curves.easeInCubic);
 
     return FadeTransition(
       opacity: inCurve,
@@ -556,7 +555,9 @@ class _SteelTransitionBuilder extends PageTransitionsBuilder {
 //  ROUTE BUILDER
 // ─────────────────────────────────────────────
 Route<dynamic>? _generateRoute(RouteSettings settings) {
-  final args = settings.arguments as Map<String, dynamic>?;
+  final args = (settings.arguments is Map)
+      ? Map<String, dynamic>.from(settings.arguments as Map)
+      : <String, dynamic>{};
 
   Widget page;
 
@@ -575,40 +576,49 @@ Route<dynamic>? _generateRoute(RouteSettings settings) {
 
     case '/dashboard':
       page = DashboardPage(
-        username:    args!['username']    as String,
-        password:    args['password']    as String,
-        role:        args['role']        as String,
-        sessionKey:  args['key']         as String,
-        expiredDate: args['expiredDate'] as String,
-        listBug:  List<Map<String, dynamic>>.from(args['listBug']  ?? []),
-        listDoos: List<Map<String, dynamic>>.from(args['listDoos'] ?? []),
-        news:     List<Map<String, dynamic>>.from(args['news']     ?? []),
+        username:    args['username']?.toString() ?? '',
+        password:    args['password']?.toString() ?? '',
+        role:        args['role']?.toString() ?? 'member',
+        sessionKey:  (args['key'] ?? args['sessionKey'])?.toString() ?? '',
+        expiredDate: args['expiredDate']?.toString() ?? '-',
+        listBug: [
+          for (final item in (args['listBug'] as List? ?? []))
+            if (item is Map) Map<String, dynamic>.from(item),
+        ],
+        listDoos: [
+          for (final item in (args['listDoos'] as List? ?? []))
+            if (item is Map) Map<String, dynamic>.from(item),
+        ],
+        news: (args['news'] as List?) ?? [],
       );
       break;
 
     case '/home':
       page = HomePage(
-        username:    args!['username']    as String,
-        password:    args['password']    as String,
-        role:        args['role']        as String,
-        expiredDate: args['expiredDate'] as String,
-        sessionKey:  args['sessionKey']  as String,
-        listBug: List<Map<String, dynamic>>.from(args['listBug'] ?? []),
+        username:    args['username']?.toString() ?? '',
+        password:    args['password']?.toString() ?? '',
+        role:        args['role']?.toString() ?? 'member',
+        expiredDate: args['expiredDate']?.toString() ?? '-',
+        sessionKey:  args['sessionKey']?.toString() ?? '',
+        listBug: [
+          for (final item in (args['listBug'] as List? ?? []))
+            if (item is Map) Map<String, dynamic>.from(item),
+        ],
       );
       break;
 
     case '/seller':
-      page = SellerPage(keyToken: args!['keyToken'] as String);
+      page = SellerPage(keyToken: args['keyToken']?.toString() ?? '');
       break;
 
     case '/admin':
-      page = AdminPage(sessionKey: args!['sessionKey'] as String);
+      page = AdminPage(sessionKey: args['sessionKey']?.toString() ?? '');
       break;
 
     case '/owner':
       page = OwnerPage(
-        sessionKey: args!['sessionKey'] as String,
-        username:   args['username']    as String,
+        sessionKey: args['sessionKey']?.toString() ?? '',
+        username:   args['username']?.toString() ?? '',
       );
       break;
 
@@ -699,7 +709,8 @@ class _NotFoundPageState extends State<_NotFoundPage>
                   AnimatedBuilder(
                     animation: _glow,
                     builder: (_, child) => Container(
-                      width: 88, height: 88,
+                      width: 88,
+                      height: 88,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: _C.surface,
@@ -743,10 +754,10 @@ class _NotFoundPageState extends State<_NotFoundPage>
                   const Text(
                     'Route not found',
                     style: TextStyle(
-                      fontFamily: 'ShareTechMono',
-                      fontSize:   16,
-                      fontWeight: FontWeight.w600,
-                      color:      _C.textSub,
+                      fontFamily:    'ShareTechMono',
+                      fontSize:      16,
+                      fontWeight:    FontWeight.w600,
+                      color:         _C.textSub,
                       letterSpacing: 0.3,
                     ),
                   ),
@@ -763,9 +774,9 @@ class _NotFoundPageState extends State<_NotFoundPage>
                     child: Text(
                       '"${widget.routeName}"',
                       style: const TextStyle(
-                        fontFamily: 'ShareTechMono',
-                        fontSize:   12,
-                        color:      _C.textDim,
+                        fontFamily:    'ShareTechMono',
+                        fontSize:      12,
+                        color:         _C.textDim,
                         letterSpacing: 0.2,
                       ),
                     ),
@@ -794,12 +805,16 @@ class _NotFoundPageState extends State<_NotFoundPage>
 // ─────────────────────────────────────────────
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-    Api.loadGh().catchError((e) {
-    debugPrint("⚠️ Gagal load API config: $e");
+
+  Api.loadGh().catchError((e) {
+    debugPrint('Gagal load API config: $e');
   });
-  
-  // Load tema yang udah disimpen
-  await ThemeController.loadSaved(); 
+
+  try {
+    await ThemeController.loadSaved();
+  } catch (e) {
+    debugPrint('Gagal load tema: $e');
+  }
 
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor:                    Colors.transparent,
@@ -810,7 +825,7 @@ Future<void> main() async {
     systemNavigationBarIconBrightness: Brightness.light,
   ));
 
-  SystemChrome.setPreferredOrientations([
+  await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
@@ -824,32 +839,33 @@ class _OrcaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      // 👇 Dengerin perubahan Tema & Mode 3D
       animation: Listenable.merge([
-        ThemeController.textColor, 
-        ThemeController.buttonColor, 
-        ThemeController.backgroundColor, 
+        ThemeController.textColor,
+        ThemeController.buttonColor,
+        ThemeController.backgroundColor,
         ThemeController.rainbow,
-        ThemeController.use3D, 
+        ThemeController.use3D,
       ]),
       builder: (context, _) {
         final base = _AppTheme.build();
-        
-        // Ambil warna dari Controller Tema
-        final textColor = ThemeController.rainbow.value ? ThemeController.palette[23] : ThemeController.textColor.value;
-        final buttonColor = ThemeController.rainbow.value ? ThemeController.palette[67] : ThemeController.buttonColor.value;
+
+        final textColor = ThemeController.rainbow.value
+            ? ThemeController.palette[23]
+            : ThemeController.textColor.value;
+        final buttonColor = ThemeController.rainbow.value
+            ? ThemeController.palette[67]
+            : ThemeController.buttonColor.value;
         final backgroundColor = ThemeController.backgroundColor.value;
-        
-        // Jika mode 3D aktif, kita ubah sudut jadi tajam & tambah shadow tebal
+
         final is3D = ThemeController.use3D.value;
 
         final scheme = base.colorScheme.copyWith(
-          primary: buttonColor,
-          secondary: ThemeController.rainbow.value ? ThemeController.palette[4] : buttonColor,
-          tertiary: ThemeController.rainbow.value ? ThemeController.palette[81] : buttonColor,
-          surface: backgroundColor,
-          onSurface: textColor,
-          onPrimary: textColor,
+          primary:     buttonColor,
+          secondary:   ThemeController.rainbow.value ? ThemeController.palette[4] : buttonColor,
+          tertiary:    ThemeController.rainbow.value ? ThemeController.palette[81] : buttonColor,
+          surface:     backgroundColor,
+          onSurface:   textColor,
+          onPrimary:   textColor,
           onSecondary: textColor,
         );
 
@@ -859,34 +875,34 @@ class _OrcaApp extends StatelessWidget {
           textTheme: base.textTheme.apply(bodyColor: textColor, displayColor: textColor),
           primaryTextTheme: base.primaryTextTheme.apply(bodyColor: textColor, displayColor: textColor),
           appBarTheme: base.appBarTheme.copyWith(
-            backgroundColor: backgroundColor, 
-            foregroundColor: textColor, 
-            titleTextStyle: base.appBarTheme.titleTextStyle?.copyWith(color: textColor), 
+            backgroundColor: backgroundColor,
+            foregroundColor: textColor,
+            titleTextStyle: base.appBarTheme.titleTextStyle?.copyWith(color: textColor),
             iconTheme: IconThemeData(color: textColor),
           ),
           elevatedButtonTheme: ElevatedButtonThemeData(
             style: base.elevatedButtonTheme.style?.copyWith(
-              backgroundColor: WidgetStatePropertyAll(buttonColor), 
+              backgroundColor: WidgetStatePropertyAll(buttonColor),
               foregroundColor: WidgetStatePropertyAll(textColor),
               shape: WidgetStatePropertyAll(
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(is3D ? 4 : 12))
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(is3D ? 4 : 12)),
               ),
             ),
           ),
           filledButtonTheme: FilledButtonThemeData(
             style: FilledButton.styleFrom(
-              backgroundColor: buttonColor, 
+              backgroundColor: buttonColor,
               foregroundColor: textColor,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(is3D ? 4 : 12)),
             ),
           ),
           floatingActionButtonTheme: base.floatingActionButtonTheme.copyWith(
-            backgroundColor: buttonColor, 
+            backgroundColor: buttonColor,
             foregroundColor: textColor,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(is3D ? 4 : 16)),
           ),
           navigationBarTheme: base.navigationBarTheme.copyWith(
-            backgroundColor: backgroundColor, 
+            backgroundColor: backgroundColor,
             indicatorColor: buttonColor.withOpacity(.25),
           ),
           iconTheme: IconThemeData(color: textColor),
@@ -894,13 +910,13 @@ class _OrcaApp extends StatelessWidget {
           textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: buttonColor)),
           outlinedButtonTheme: OutlinedButtonThemeData(
             style: OutlinedButton.styleFrom(
-              foregroundColor: textColor, 
+              foregroundColor: textColor,
               side: BorderSide(color: buttonColor),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(is3D ? 4 : 12)),
             ),
           ),
           cardTheme: base.cardTheme.copyWith(
-            color: backgroundColor.withOpacity(.94), 
+            color: backgroundColor.withOpacity(.94),
             surfaceTintColor: Colors.transparent,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(is3D ? 4 : 16),
@@ -910,8 +926,8 @@ class _OrcaApp extends StatelessWidget {
             shadowColor: is3D ? buttonColor.withOpacity(0.5) : Colors.transparent,
           ),
           dialogTheme: base.dialogTheme.copyWith(
-            backgroundColor: backgroundColor, 
-            titleTextStyle: base.textTheme.titleLarge?.copyWith(color: textColor), 
+            backgroundColor: backgroundColor,
+            titleTextStyle: base.textTheme.titleLarge?.copyWith(color: textColor),
             contentTextStyle: base.textTheme.bodyMedium?.copyWith(color: textColor),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(is3D ? 4 : 20),
@@ -919,21 +935,21 @@ class _OrcaApp extends StatelessWidget {
             ),
           ),
           snackBarTheme: base.snackBarTheme.copyWith(
-            backgroundColor: buttonColor, 
+            backgroundColor: buttonColor,
             contentTextStyle: base.textTheme.bodyMedium?.copyWith(color: textColor),
           ),
           progressIndicatorTheme: base.progressIndicatorTheme.copyWith(color: buttonColor),
           checkboxTheme: base.checkboxTheme.copyWith(
-            fillColor: WidgetStatePropertyAll(buttonColor), 
+            fillColor: WidgetStatePropertyAll(buttonColor),
             checkColor: WidgetStatePropertyAll(textColor),
           ),
           switchTheme: base.switchTheme.copyWith(
-            thumbColor: WidgetStatePropertyAll(buttonColor), 
+            thumbColor: WidgetStatePropertyAll(buttonColor),
             trackColor: WidgetStatePropertyAll(buttonColor.withOpacity(.35)),
           ),
           sliderTheme: base.sliderTheme.copyWith(
-            activeTrackColor: buttonColor, 
-            thumbColor: buttonColor, 
+            activeTrackColor: buttonColor,
+            thumbColor: buttonColor,
             inactiveTrackColor: buttonColor.withOpacity(.25),
           ),
           dividerTheme: base.dividerTheme.copyWith(color: textColor.withOpacity(.25)),
@@ -992,18 +1008,16 @@ class _OrcaApp extends StatelessWidget {
           ),
         );
 
-        final mq = MediaQuery.of(context);
-        
-        // Bungkus dengan AppStatusGate sesuai file asli lo
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title:           'TramsFlox',
           theme:           themed,
-          initialRoute:    '/',  
+          initialRoute:    '/',
           onGenerateRoute: _generateRoute,
           builder: (context, child) {
-            return MediaQuery(
-              data: mq.copyWith(textScaler: TextScaler.linear(mq.textScaleFactor.clamp(0.85, 1.2))),
+            return MediaQuery.withClampedTextScaling(
+              minScaleFactor: 0.85,
+              maxScaleFactor: 1.2,
               child: AppStatusGate(child: child ?? const SizedBox.shrink()),
             );
           },
