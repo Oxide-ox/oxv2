@@ -245,14 +245,15 @@ class _DashboardPageState extends State<DashboardPage>
       case 2:
         _navigate(InfoPage(sessionKey: sessionKey));
         break;
-      case 3:
+            case 3:
         _navigate(
           ToolsPage(
             sessionKey: sessionKey,
             userRole: role,
-            listDoos: List>.from(
-              listDoos.whereType(),
-            ),
+            listDoos: [
+              for (final item in listDoos)
+                if (item is Map) Map.from(item),
+            ],
           ),
         );
         break;
@@ -327,15 +328,16 @@ class _DashboardPageState extends State<DashboardPage>
                     const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: Neo.textMuted),
                   ],
                 ),
-                onTap: () {
+               onTap: () {
                   Navigator.pop(ctx);
                   _navigate(
                     HomePage(
                       username: username,
                       password: password,
-                      listBug: List>.from(
-                        listBug.whereType(),
-                      ),
+                      listBug: [
+                        for (final item in listBug)
+                          if (item is Map) Map.from(item),
+                      ],
                       role: role,
                       expiredDate: expiredDate,
                       sessionKey: sessionKey,
